@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escudo Multimedia — Security Awareness Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-paper: #F4F1EA;
+      --bg-card: #FFFFFF;
+      --bg-muted: #EAE5D9;
+      --ink: #141413;
+      --ink-secondary: #43423E;
+      --border: #141413;
+      --border-soft: #C8C2B4;
+      --accent-green: #14532D;
+      --accent-green-bg: #E6F0EA;
+      --accent-rust: #9A3412;
+      --accent-rust-bg: #FBECE6;
+      --accent-amber: #854D0E;
+      --accent-amber-bg: #FEF6E0;
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-paper);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    label:focus-within,
+    [tabindex]:focus-visible {
+      outline: 3px solid var(--accent-rust);
+      outline-offset: 2px;
+    }
+
+    /* Encabezado editorial */
+    .masthead {
+      border-bottom: 2px solid var(--border);
+      background: var(--bg-card);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .masthead-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .brand-code {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .masthead-tools {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .step-counter {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .btn-ghost {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 500;
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost[aria-pressed="true"] {
+      background: var(--ink);
+      color: #FFFFFF;
+    }
+
+    /* Estructura principal */
+    .workspace {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      min-height: calc(100vh - 64px);
+    }
+
+    /* Índice lateral */
+    .rail {
+      border-right: 1.5px solid var(--border);
+      padding: 24px 16px;
+      background: var(--bg-paper);
+    }
+
+    .rail-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-secondary);
+      margin: 0 0 14px 8px;
+    }
+
+    .nav-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1.5px solid transparent;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 8px;
+      align-items: baseline;
+      color: var(--ink);
+      font-family: var(--font-body);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-muted);
+      border-color: var(--border-soft);
+    }
+
+    .nav-btn[aria-current="step"] {
+      background: var(--bg-card);
+      border-color: var(--border);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .nav-num {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .nav-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .rail-footer {
+      margin-top: 28px;
+      padding: 14px 12px;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Contenido de cada nodo */
+    .stage {
+      padding: 36px 44px 56px;
+      background: var(--bg-paper);
+    }
+
+    .node {
+      display: none;
+      max-width: 860px;
+    }
+
+    .node.is-active {
+      display: block;
+      animation: fadeSlide 0.22s ease-out;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .node-kicker {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      margin-bottom: 14px;
+    }
+
+    .node-kicker.policy {
+      background: var(--accent-green-bg);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+    }
+
+    .node-kicker.risk {
+      background: var(--accent-rust-bg);
+      border-color: var(--accent-rust);
+      color: var(--accent-rust);
+    }
+
+    h1, h2 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 14px 0;
+    }
+
+    h1 { font-size: clamp(1.9rem, 3.2vw, 2.55rem); }
+    h2 { font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      margin: 0 0 24px 0;
+      max-width: 72ch;
+    }
+
+    .quote-banner {
+      border-left: 4px solid var(--accent-green);
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      border-right: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 18px 22px;
+      margin: 0 0 24px 0;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    /* Cuadro visual (diagrama SVG técnico) */
+    .figure-frame {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      padding: 20px;
+      margin: 0 0 24px 0;
+    }
+
+    .figure-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      max-height: 220px;
+    }
+
+    .figure-caption {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Espacio limpio para agregar imagen (solo Nodo 06 y Nodo 07) */
+    .media-box {
+      display: block;
+      background: var(--bg-card);
+      border: 1.5px dashed var(--border);
+      padding: 20px;
+      margin: 0 0 24px 0;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.15s ease;
+    }
+
+    .media-box:hover {
+      background: var(--bg-muted);
+    }
+
+    .media-box.has-image {
+      border-style: solid;
+      padding: 16px;
+    }
+
+    .upload-input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .media-placeholder {
+      display: block;
+      padding: 18px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--ink-secondary);
+    }
+
+    .media-placeholder.is-hidden {
+      display: none;
+    }
+
+    .media-preview {
+      display: none;
+      max-width: 100%;
+      max-height: 360px;
+      width: auto;
+      height: auto;
+      margin: 0 auto;
+    }
+
+    .media-preview.is-loaded {
+      display: block;
+    }
+
+    /* Grillas de reglas y puntos clave */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .rule-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-index {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .rule-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.02rem;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .rule-card p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Tarjetas interactivas desplegables (Nodo 2) */
+    .risk-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .risk-item {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+    }
+
+    .risk-trigger {
+      width: 100%;
+      background: transparent;
+      border: 0;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--ink);
+    }
+
+    .risk-trigger:hover {
+      background: var(--bg-muted);
+    }
+
+    .risk-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .risk-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-rust);
+      text-transform: uppercase;
+    }
+
+    .risk-title {
+      font-family: var(--font-display);
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    .risk-icon {
+      font-family: var(--font-mono);
+      font-size: 1.15rem;
+      font-weight: 600;
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .risk-panel {
+      display: none;
+      padding: 0 20px 18px 20px;
+      border-top: 1px dashed var(--border-soft);
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    .risk-panel.is-open {
+      display: block;
+      padding-top: 14px;
+    }
+
+    /* Botones de acción */
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .btn-primary {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--accent-green);
+      color: #FFFFFF;
+      border: 1.5px solid var(--border);
+      padding: 11px 20px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    .btn-primary:active {
+      transform: translate(2px, 2px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .btn-secondary {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+      padding: 11px 20px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-muted);
+      transform: translate(-1px, -1px);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* Insignia de compromiso (Nodo 6) con espacio clickable en SELLO VERIFICADO */
+    .badge-box {
+      display: none;
+      margin-bottom: 24px;
+      background: var(--accent-green-bg);
+      border: 2px solid var(--accent-green);
+      padding: 20px 24px;
+    }
+
+    .badge-box.is-visible {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .badge-seal {
+      width: 84px;
+      height: 84px;
+      border: 2px solid var(--accent-green);
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: 0.74rem;
+      color: var(--accent-green);
+      text-align: center;
+      line-height: 1.15;
+      padding: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .badge-seal:hover {
+      background: var(--bg-muted);
+    }
+
+    .badge-seal.has-image {
+      padding: 0;
+    }
+
+    .badge-seal-img {
+      display: none;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge-seal-img.is-loaded {
+      display: block;
+    }
+
+    .badge-seal-text.is-hidden {
+      display: none;
+    }
+
+    .badge-box h3 {
+      margin: 0 0 4px 0;
+      font-family: var(--font-display);
+      color: var(--accent-green);
+    }
+
+    .badge-box p {
+      margin: 0 0 8px 0;
+      font-size: 0.92rem;
+    }
+
+    .badge-link {
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+    }
+
+    /* Módulo de Audio + Subtítulos por nodo */
+    .audio-dock {
+      border: 1.5px solid var(--border);
+      background: var(--bg-card);
+      margin-top: 8px;
+      margin-bottom: 28px;
+    }
+
+    .audio-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-muted);
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .audio-title {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .audio-filename {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--ink-secondary);
+    }
+
+    .audio-controls {
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-play {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--ink);
+      color: #FFFFFF;
+      border: 1.5px solid var(--ink);
+      padding: 9px 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 175px;
+      justify-content: center;
+    }
+
+    .btn-play:hover {
+      background: var(--accent-green);
+      border-color: var(--accent-green);
+    }
+
+    .audio-progress-wrap {
+      flex: 1 1 200px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .audio-range {
+      flex: 1;
+      accent-color: var(--accent-green);
+      cursor: pointer;
+    }
+
+    .audio-time {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-secondary);
+      min-width: 86px;
+      text-align: right;
+    }
+
+    .audio-status {
+      padding: 0 16px 12px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--accent-rust);
+      display: none;
+    }
+
+    .audio-status.is-visible {
+      display: block;
+    }
+
+    .subtitles-box {
+      border-top: 1px solid var(--border-soft);
+      background: #1B1C1A;
+      color: #F8F7F4;
+      padding: 14px 18px;
+      font-size: 0.94rem;
+      line-height: 1.55;
+    }
+
+    .subtitles-box.is-hidden {
+      display: none;
+    }
+
+    .subtitles-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #A7F3D0;
+      margin-bottom: 4px;
+    }
+
+    /* Navegación inferior entre nodos */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 20px;
+      border-top: 1.5px solid var(--border-soft);
+      gap: 12px;
+    }
+
+    .pager button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* Modal accesible */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 20, 19, 0.65);
+      z-index: 100;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      box-shadow: 6px 6px 0 var(--ink);
+      max-width: 640px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1.5px solid var(--border);
+      background: var(--bg-muted);
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+    }
+
+    .modal-close {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      padding: 4px 10px;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      font-size: 0.96rem;
+    }
+
+    .modal-list {
+      margin: 0;
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .traffic-grid {
+      display: grid;
+      gap: 12px;
+    }
+
+    .traffic-item {
+      border-left: 4px solid var(--border);
+      background: var(--bg-paper);
+      padding: 12px 14px;
+    }
+
+    .traffic-item.red { border-color: var(--accent-rust); }
+    .traffic-item.amber { border-color: var(--accent-amber); }
+    .traffic-item.green { border-color: var(--accent-green); }
+
+    .traffic-item strong {
+      display: block;
+      font-family: var(--font-display);
+      margin-bottom: 2px;
+    }
+
+    /* Responsivo */
+    @media (max-width: 920px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .rail {
+        border-right: 0;
+        border-bottom: 1.5px solid var(--border);
+        padding: 14px 16px;
+      }
+      .nav-list {
+        flex-direction: row;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+      .nav-btn {
+        min-width: 195px;
+      }
+      .rail-footer {
+        display: none;
+      }
+      .stage {
+        padding: 24px 20px 44px;
+      }
+      .rules-grid {
+        grid-template-columns: 1fr;
+      }
+      .badge-box.is-visible {
+        grid-template-columns: 1fr;
+        justify-items: start;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barra superior -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <span class="brand-code">SAT // v1.0</span>
+        <span class="brand-title">Escudo Multimedia — Security Awareness Toolkit</span>
+      </div>
+      <div class="masthead-tools">
+        <span class="step-counter" id="stepCounter" aria-live="polite">NODO 01 / 07</span>
+        <button type="button" class="btn-ghost" id="toggleSubs" aria-pressed="true">Subtítulos: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <!-- Navegación lateral -->
+    <nav class="rail" aria-label="Recorrido de la infografía">
+      <p class="rail-label">Índice del Toolkit</p>
+      <ol class="nav-list" id="navList">
+        <li><button type="button" class="nav-btn" data-target="0" aria-current="step"><span class="nav-num">01</span><span class="nav-text">Portada e Introducción</span></button></li>
+        <li><button type="button" class="nav-btn" data-target="1"><span class="nav-num">02</span><span class="nav-text">Diagnóstico de Riesgos</span></button></li>
+        <li><button type="button" class="nav-btn" data-target="2"><span class="nav-num">03</span><span class="nav-text">Acceso y Blindaje Técnico</span></button></li>
+        <li><button type="button" class="nav-btn" data-target="3"><span class="nav-num">04</span><span class="nav-text">Software, Mods y Licencias</span></button></li>
+        <li><button type="button" class="nav-btn" data-target="4"><span class="nav-num">05</span><span class="nav-text">Privacidad de Menores</span></button></li>
+        <li><button type="button" class="nav-btn" data-target="5"><span class="nav-num">06</span><span class="nav-text">Hoja de Ruta y Acción</span></button></li>
+        <li><button type="button" class="nav-btn" data-target="6"><span class="nav-num">07</span><span class="nav-text">Executive Pitch (EN)</span></button></li>
+      </ol>
+
+      <div class="rail-footer">
+        Accesibilidad WCAG 2.1 AA<br />
+        Entorno: Minecraft &amp; WebGL<br />
+        Atajos: teclas ← y →
+      </div>
+    </nav>
+
+    <!-- Escenario principal -->
+    <main class="stage" id="mainStage">
+
+      <!-- ==================== NODO 1 ==================== -->
+      <section class="node is-active" data-node="0" aria-labelledby="h-node-1">
+        <span class="node-kicker">Nodo 01 — Portada e Introducción</span>
+        <h1 id="h-node-1">ESCUDO MULTIMEDIA: Seguridad en Entornos Interactivos (Minecraft &amp; WebGL)</h1>
+        <p class="lead">Security Awareness Toolkit — Cultura de ciberseguridad para equipos técnicos y creativos.</p>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 760 200" role="img" aria-label="Ilustración vectorizada de un mundo cúbico 3D conectado a un escudo digital con íconos de candado, código y protección de usuarios.">
+            <title>Ilustración vectorizada de un mundo cúbico 3D conectado a un escudo digital con íconos de candado, código y protección de usuarios.</title>
+            <rect x="0" y="0" width="760" height="200" fill="#FAF8F3" />
+            <g stroke="#E2DDD2" stroke-width="1">
+              <line x1="0" y1="50" x2="760" y2="50" />
+              <line x1="0" y1="100" x2="760" y2="100" />
+              <line x1="0" y1="150" x2="760" y2="150" />
+              <line x1="190" y1="0" x2="190" y2="200" />
+              <line x1="380" y1="0" x2="380" y2="200" />
+              <line x1="570" y1="0" x2="570" y2="200" />
+            </g>
+            <g transform="translate(115, 36)" stroke="#141413" stroke-width="2" stroke-linejoin="round">
+              <polygon points="65,12 122,42 65,72 8,42" fill="#E6F0EA" />
+              <polygon points="8,42 65,72 65,128 8,98" fill="#FFFFFF" />
+              <polygon points="122,42 65,72 65,128 122,98" fill="#EAE5D9" />
+              <line x1="36" y1="27" x2="93" y2="57" stroke-width="1.2" />
+              <line x1="93" y1="27" x2="36" y2="57" stroke-width="1.2" />
+            </g>
+            <line x1="255" y1="100" x2="335" y2="100" stroke="#141413" stroke-width="2" stroke-dasharray="6 4" />
+            <circle cx="295" cy="100" r="4" fill="#14532D" />
+            <g transform="translate(345, 30)">
+              <path d="M55,6 L104,24 L104,74 C104,106 82,126 55,138 C28,126 6,106 6,74 L6,24 Z" fill="#FFFFFF" stroke="#141413" stroke-width="2.2" />
+              <path d="M55,20 L90,33 L90,72 C90,96 74,112 55,122 C36,112 20,96 20,72 L20,33 Z" fill="#E6F0EA" stroke="#14532D" stroke-width="1.5" />
+              <rect x="43" y="66" width="24" height="20" fill="#14532D" />
+              <path d="M47,66 L47,57 C47,51 63,51 63,57 L63,66" fill="none" stroke="#14532D" stroke-width="2.5" />
+            </g>
+            <line x1="465" y1="100" x2="540" y2="62" stroke="#141413" stroke-width="1.8" />
+            <line x1="465" y1="100" x2="540" y2="138" stroke="#141413" stroke-width="1.8" />
+            <rect x="545" y="38" width="135" height="46" fill="#FFFFFF" stroke="#141413" stroke-width="1.8" />
+            <text x="612" y="66" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#141413">&lt;/WebGL + WSS&gt;</text>
+            <rect x="545" y="114" width="135" height="46" fill="#FFFFFF" stroke="#141413" stroke-width="1.8" />
+            <text x="612" y="142" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#14532D">COMUNIDAD SEGURA</text>
+          </svg>
+          <figcaption class="figure-caption">Descripción visual: Ilustración vectorizada de un mundo cúbico 3D conectado a un escudo digital con íconos de candado, código y protección de usuarios.</figcaption>
+        </figure>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="btnStartTour">Iniciar Recorrido</button>
+          <button type="button" class="btn-secondary" data-modal="modal-ficha">Ver Ficha Técnica</button>
+        </div>
+
+        <!-- Módulo de Audio Nodo 1 -->
+        <div class="audio-dock" data-audio-dock="1">
+          <div class="audio-header">
+            <span class="audio-title">Narración — Nodo 01</span>
+            <span class="audio-filename">audio/nodo-1.mp3</span>
+          </div>
+          <div class="audio-controls">
+            <audio preload="metadata" src="audio/nodo-1.mp3"></audio>
+            <button type="button" class="btn-play" data-play>Escuchar audio</button>
+            <div class="audio-progress-wrap">
+              <input type="range" class="audio-range" min="0" max="100" value="0" aria-label="Progreso del audio nodo 1" />
+              <span class="audio-time">00:00 / 00:00</span>
+            </div>
+          </div>
+          <div class="audio-status" role="status"></div>
+          <div class="subtitles-box">
+            <span class="subtitles-tag">Subtítulos (ES)</span>
+            <div>Bienvenidos al Security Awareness Toolkit de nuestra plataforma multimedia interactiva. Crear experiencias en 3D y entornos tipo Minecraft no solo exige creatividad y rendimiento gráfico; también requiere proteger nuestra infraestructura, nuestros assets digitales y, sobre todo, a nuestra comunidad de usuarios. En los próximos minutos conocerás los riesgos clave detectados en nuestra auditoría y las tres reglas de oro para mantener seguro nuestro ecosistema.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NODO 2 ==================== -->
+      <section class="node" data-node="1" aria-labelledby="h-node-2">
+        <span class="node-kicker risk">Nodo 02 — Diagnóstico de Riesgos</span>
+        <h2 id="h-node-2">Radiografía de Riesgos: Del Código a la Comunidad</h2>
+        <p class="lead">Nuestra auditoría técnica (Nmap, Wireshark, OpenVAS y OWASP ZAP) y análisis normativo identificaron tres frentes prioritarios de atención. Haz clic en cada tarjeta para desplegar el detalle:</p>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 760 190" role="img" aria-label="Diagrama interactivo de tres nodos de alerta que conectan un servidor WebGL con tarjetas de riesgo residual R05, R06 y amenaza emergente.">
+            <title>Diagrama interactivo de tres nodos de alerta que conectan un servidor WebGL con tarjetas de riesgo residual R05, R06 y amenaza emergente.</title>
+            <rect width="760" height="190" fill="#FAF8F3" />
+            <rect x="44" y="55" width="160" height="80" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <line x1="44" y1="82" x2="204" y2="82" stroke="#141413" stroke-width="1.5" />
+            <circle cx="62" cy="68" r="4" fill="#14532D" />
+            <circle cx="76" cy="68" r="4" fill="#9A3412" />
+            <text x="124" y="110" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#141413">SERVIDOR WebGL</text>
+            <path d="M204,95 L270,95 L270,36 L345,36" fill="none" stroke="#141413" stroke-width="1.8" />
+            <path d="M204,95 L345,95" fill="none" stroke="#141413" stroke-width="1.8" />
+            <path d="M204,95 L270,95 L270,154 L345,154" fill="none" stroke="#141413" stroke-width="1.8" />
+            <rect x="345" y="16" width="365" height="40" fill="#FBECE6" stroke="#9A3412" stroke-width="1.8" />
+            <text x="362" y="41" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#9A3412">R05 [Nivel 8 - Medio] WebSockets en tiempo real</text>
+            <rect x="345" y="75" width="365" height="40" fill="#FBECE6" stroke="#9A3412" stroke-width="1.8" />
+            <text x="362" y="100" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#9A3412">R06 [Nivel 8 - Medio] Datos personales de menores</text>
+            <rect x="345" y="134" width="365" height="40" fill="#FEF6E0" stroke="#854D0E" stroke-width="1.8" />
+            <text x="362" y="159" font-family="IBM Plex Mono, monospace" font-size="12.5" font-weight="600" fill="#854D0E">EMERGENTE [2024-2025] Assets 3D, Mods e IA</text>
+          </svg>
+          <figcaption class="figure-caption">Descripción visual: Diagrama interactivo de tres nodos de alerta que conectan un servidor WebGL con tarjetas de riesgo residual R05, R06 y amenaza emergente.</figcaption>
+        </figure>
+
+        <div class="risk-stack">
+          <div class="risk-item">
+            <button type="button" class="risk-trigger" aria-expanded="false" aria-controls="risk-panel-1">
+              <span class="risk-head">
+                <span class="risk-tag">Tarjeta A — Riesgo Residual R05 (Nivel 8 – Medio)</span>
+                <span class="risk-title">Manipulación en tiempo real (WebSockets)</span>
+              </span>
+              <span class="risk-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="risk-panel" id="risk-panel-1">
+              Si no validamos cada mensaje en el servidor (<code>WSS</code>), un atacante puede alterar coordenadas, sesiones o inyectar tráfico malicioso al vuelo.
+            </div>
+          </div>
+
+          <div class="risk-item">
+            <button type="button" class="risk-trigger" aria-expanded="false" aria-controls="risk-panel-2">
+              <span class="risk-head">
+                <span class="risk-tag">Tarjeta B — Riesgo Residual R06 (Nivel 8 – Medio)</span>
+                <span class="risk-title">Exposición de datos de menores</span>
+              </span>
+              <span class="risk-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="risk-panel" id="risk-panel-2">
+              La recolección excesiva de datos o chats abiertos sin supervisión vulnera la Ley 1581 de 2012 y expone a jugadores menores de edad (PEGI 7 / ESRB E10+).
+            </div>
+          </div>
+
+          <div class="risk-item">
+            <button type="button" class="risk-trigger" aria-expanded="false" aria-controls="risk-panel-3">
+              <span class="risk-head">
+                <span class="risk-tag">Tarjeta C — Amenaza Emergente (2024–2025)</span>
+                <span class="risk-title">Robo de assets 3D e inyección vía mods/IA</span>
+              </span>
+              <span class="risk-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="risk-panel" id="risk-panel-3">
+              Configuraciones CORS abiertas permiten robar mallas <code>.gltf</code> y texturas; además, descargar mods o recursos generados por terceros sin auditar introduce código malicioso y violaciones de derechos de autor.
+            </div>
+          </div>
+        </div>
+
+        <!-- Módulo de Audio Nodo 2 -->
+        <div class="audio-dock" data-audio-dock="2">
+          <div class="audio-header">
+            <span class="audio-title">Narración — Nodo 02</span>
+            <span class="audio-filename">audio/nodo-2.mp3</span>
+          </div>
+          <div class="audio-controls">
+            <audio preload="metadata" src="audio/nodo-2.mp3"></audio>
+            <button type="button" class="btn-play" data-play>Escuchar audio</button>
+            <div class="audio-progress-wrap">
+              <input type="range" class="audio-range" min="0" max="100" value="0" aria-label="Progreso del audio nodo 2" />
+              <span class="audio-time">00:00 / 00:00</span>
+            </div>
+          </div>
+          <div class="audio-status" role="status"></div>
+          <div class="subtitles-box">
+            <span class="subtitles-tag">Subtítulos (ES)</span>
+            <div>Tras auditar nuestra red, servidores y capa web, detectamos que aunque aplicamos controles iniciales, persisten dos riesgos residuales de nivel medio: la posible manipulación de comunicaciones en tiempo real a través de WebSockets y la exposición de datos personales de usuarios menores de edad. A esto se suma una amenaza emergente en la industria multimedia: el robo de modelos 3D por políticas CORS permisivas y la inyección de código malicioso oculto en mods o recursos externos sin verificar. Para neutralizarlos, todo el equipo debe aplicar tres mensajes clave.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NODO 3 ==================== -->
+      <section class="node" data-node="2" aria-labelledby="h-node-3">
+        <span class="node-kicker policy">Vinculado a Política 1: Control de Acceso y Cuentas de Usuario</span>
+        <h2 id="h-node-3">Mensaje Prioritario 1: Acceso y Blindaje Técnico</h2>
+
+        <blockquote class="quote-banner">
+          "Cierra la puerta a intrusos: autentica cada acceso y cifra cada conexión en tiempo real."
+        </blockquote>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 760 175" role="img" aria-label="Ícono de llave digital con doble autenticación (2FA) y candado sobre un flujo de datos cifrados entre el usuario y el servidor.">
+            <title>Ícono de llave digital con doble autenticación (2FA) y candado sobre un flujo de datos cifrados entre el usuario y el servidor.</title>
+            <rect width="760" height="175" fill="#FAF8F3" />
+            <rect x="40" y="56" width="120" height="62" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <text x="100" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#141413">USUARIO</text>
+            <line x1="160" y1="87" x2="290" y2="87" stroke="#14532D" stroke-width="2.5" stroke-dasharray="6 4" />
+            <rect x="290" y="34" width="180" height="106" fill="#E6F0EA" stroke="#14532D" stroke-width="2" />
+            <circle cx="344" cy="76" r="14" fill="none" stroke="#14532D" stroke-width="2.5" />
+            <line x1="358" y1="76" x2="396" y2="76" stroke="#14532D" stroke-width="2.5" />
+            <line x1="382" y1="76" x2="382" y2="86" stroke="#14532D" stroke-width="2.5" />
+            <line x1="392" y1="76" x2="392" y2="86" stroke="#14532D" stroke-width="2.5" />
+            <text x="380" y="118" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#14532D">2FA + HTTPS / WSS</text>
+            <line x1="470" y1="87" x2="600" y2="87" stroke="#14532D" stroke-width="2.5" stroke-dasharray="6 4" />
+            <rect x="600" y="56" width="120" height="62" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <text x="660" y="92" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" font-weight="600" fill="#141413">SERVIDOR</text>
+          </svg>
+          <figcaption class="figure-caption">Descripción visual: Ícono de llave digital con doble autenticación (2FA) y candado sobre un flujo de datos cifrados entre el usuario y el servidor.</figcaption>
+        </figure>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-index">REGLA 01</span>
+            <h3>Contraseñas robustas + 2FA</h3>
+            <p>Obligatorio en todas las cuentas administrativas, repositorios y cuentas oficiales Microsoft/Mojang.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">REGLA 02</span>
+            <h3>Privilegios mínimos</h3>
+            <p>Solo personal autorizado y tutores legales (en cuentas infantiles) gestionan permisos administrativos.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">REGLA 03</span>
+            <h3>Tráfico cifrado y validado</h3>
+            <p>Uso estricto de HTTPS/WSS, cierre de puertos innecesarios y políticas CORS restrictivas.</p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-secondary" data-modal="modal-checklist">Checklist para Desarrolladores</button>
+        </div>
+
+        <!-- Módulo de Audio Nodo 3 -->
+        <div class="audio-dock" data-audio-dock="3">
+          <div class="audio-header">
+            <span class="audio-title">Narración — Nodo 03</span>
+            <span class="audio-filename">audio/nodo-3.mp3</span>
+          </div>
+          <div class="audio-controls">
+            <audio preload="metadata" src="audio/nodo-3.mp3"></audio>
+            <button type="button" class="btn-play" data-play>Escuchar audio</button>
+            <div class="audio-progress-wrap">
+              <input type="range" class="audio-range" min="0" max="100" value="0" aria-label="Progreso del audio nodo 3" />
+              <span class="audio-time">00:00 / 00:00</span>
+            </div>
+          </div>
+          <div class="audio-status" role="status"></div>
+          <div class="subtitles-box">
+            <span class="subtitles-tag">Subtítulos (ES)</span>
+            <div>Primer mensaje prioritario: cierra la puerta a intrusos, autentica cada acceso y cifra cada conexión. En cumplimiento de nuestra Política de Control de Acceso y Cuentas de Usuario, todo colaborador debe usar contraseñas robustas y activar la verificación en dos pasos en cuentas oficiales y administrativas. Asimismo, nuestro equipo técnico debe asegurar que las conexiones WebSocket operen bajo cifrado WSS con validación estricta en el servidor, manteniendo cerrados los puertos innecesarios y restringiendo las políticas CORS para evitar accesos no autorizados.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NODO 4 ==================== -->
+      <section class="node" data-node="3" aria-labelledby="h-node-4">
+        <span class="node-kicker policy">Vinculado a Política 2: Uso de Software, Licencias y Mods · Política 4: Contenidos Multimedia y Propiedad Intelectual</span>
+        <h2 id="h-node-4">Mensaje Prioritario 2: Software, Mods y Propiedad Intelectual</h2>
+
+        <blockquote class="quote-banner">
+          "Verifica antes de integrar: cero software pirata, cero mods sin auditar y respeto total por las licencias."
+        </blockquote>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 760 175" role="img" aria-label="Ilustración de inspección de un bloque 3D y un archivo de código pasando por un filtro de verificación de licencia y seguridad.">
+            <title>Ilustración de inspección de un bloque 3D y un archivo de código pasando por un filtro de verificación de licencia y seguridad.</title>
+            <rect width="760" height="175" fill="#FAF8F3" />
+            <g transform="translate(55, 38)" stroke="#141413" stroke-width="1.8" stroke-linejoin="round">
+              <polygon points="40,8 76,26 40,44 4,26" fill="#EAE5D9" />
+              <polygon points="4,26 40,44 40,84 4,66" fill="#FFFFFF" />
+              <polygon points="76,26 40,44 40,84 76,66" fill="#F4F1EA" />
+            </g>
+            <rect x="155" y="54" width="90" height="62" fill="#FFFFFF" stroke="#141413" stroke-width="1.8" />
+            <text x="200" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#141413">MOD / .GLTF</text>
+            <line x1="245" y1="85" x2="320" y2="85" stroke="#141413" stroke-width="2" />
+            <polygon points="325,32 455,32 415,138 365,138" fill="#FEF6E0" stroke="#854D0E" stroke-width="2" />
+            <text x="390" y="78" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#854D0E">FILTRO</text>
+            <text x="390" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141413">EULA / MIT / CC</text>
+            <line x1="440" y1="85" x2="525" y2="85" stroke="#14532D" stroke-width="2.2" />
+            <rect x="530" y="48" width="180" height="74" fill="#E6F0EA" stroke="#14532D" stroke-width="2" />
+            <text x="620" y="80" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#14532D">ASSET VERIFICADO</text>
+            <text x="620" y="102" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">SIN MALWARE · LEGAL</text>
+          </svg>
+          <figcaption class="figure-caption">Descripción visual: Ilustración de inspección de un bloque 3D y un archivo de código pasando por un filtro de verificación de licencia y seguridad.</figcaption>
+        </figure>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-index">REGLA 01</span>
+            <h3>Solo fuentes oficiales</h3>
+            <p>Prohibido descargar copias piratas o versiones no autorizadas del motor o del juego.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">REGLA 02</span>
+            <h3>Auditoría de mods y assets</h3>
+            <p>Todo plugin, textura, música o modelo 3D externo debe provenir de repositorios verificados y analizarse antes de su integración.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">REGLA 03</span>
+            <h3>Cumplimiento de licencias</h3>
+            <p>Documentar permisos (EULA de Mojang, MIT, Apache 2.0, Creative Commons) y atribuir correctamente a los autores.</p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-secondary" data-modal="modal-licencias">Semáforo de Licencias</button>
+        </div>
+
+        <!-- Módulo de Audio Nodo 4 -->
+        <div class="audio-dock" data-audio-dock="4">
+          <div class="audio-header">
+            <span class="audio-title">Narración — Nodo 04</span>
+            <span class="audio-filename">audio/nodo-4.mp3</span>
+          </div>
+          <div class="audio-controls">
+            <audio preload="metadata" src="audio/nodo-4.mp3"></audio>
+            <button type="button" class="btn-play" data-play>Escuchar audio</button>
+            <div class="audio-progress-wrap">
+              <input type="range" class="audio-range" min="0" max="100" value="0" aria-label="Progreso del audio nodo 4" />
+              <span class="audio-time">00:00 / 00:00</span>
+            </div>
+          </div>
+          <div class="audio-status" role="status"></div>
+          <div class="subtitles-box">
+            <span class="subtitles-tag">Subtítulos (ES)</span>
+            <div>Segundo mensaje prioritario: verifica antes de integrar. Bajo nuestras políticas de Uso de Software, Mods y Propiedad Intelectual, queda estrictamente prohibido el uso de software pirata o complementos de procedencia desconocida que puedan ocultar código malicioso. Antes de incorporar un mod, una librería, una pista de audio o un modelo 3D a nuestros proyectos, debemos validar su repositorio de origen, comprobar la compatibilidad de su licencia —ya sea el EULA de Mojang, MIT, Apache 2.0 o Creative Commons— y registrar la atribución de sus creadores.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NODO 5 ==================== -->
+      <section class="node" data-node="4" aria-labelledby="h-node-5">
+        <span class="node-kicker policy">Vinculado a Política 3: Privacidad y Protección de Datos de Menores</span>
+        <h2 id="h-node-5">Mensaje Prioritario 3: Privacidad y Protección de Menores</h2>
+
+        <blockquote class="quote-banner">
+          "Protege a nuestra comunidad desde el diseño: minimiza datos y blinda la privacidad de los menores."
+        </blockquote>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 760 175" role="img" aria-label="Gráfico que representa perfiles de jugadores protegidos por un escudo de privacidad con controles parentales y anonimización de datos.">
+            <title>Gráfico que representa perfiles de jugadores protegidos por un escudo de privacidad con controles parentales y anonimización de datos.</title>
+            <rect width="760" height="175" fill="#FAF8F3" />
+            <rect x="46" y="34" width="210" height="106" fill="#FFFFFF" stroke="#141413" stroke-width="1.8" />
+            <text x="64" y="64" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#14532D">ALIAS: player_0482</text>
+            <text x="64" y="88" font-family="IBM Plex Mono, monospace" font-size="11" fill="#43423E">NOMBRE REAL: [OMITIDO]</text>
+            <text x="64" y="110" font-family="IBM Plex Mono, monospace" font-size="11" fill="#43423E">UBICACIÓN: [OMITIDO]</text>
+            <line x1="256" y1="87" x2="340" y2="87" stroke="#141413" stroke-width="2" />
+            <path d="M395,24 L446,42 L446,88 C446,118 424,136 395,148 C366,136 344,118 344,88 L344,42 Z" fill="#E6F0EA" stroke="#14532D" stroke-width="2.2" />
+            <text x="395" y="84" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#14532D">LEY 1581</text>
+            <text x="395" y="102" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#141413">&amp; GDPR</text>
+            <line x1="446" y1="87" x2="520" y2="87" stroke="#141413" stroke-width="2" />
+            <rect x="520" y="34" width="194" height="106" fill="#FFFFFF" stroke="#141413" stroke-width="1.8" />
+            <text x="617" y="64" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#141413">CONTROL PARENTAL</text>
+            <text x="617" y="90" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#14532D">PEGI 7 / ESRB E10+</text>
+            <text x="617" y="114" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#43423E">CHAT RESTRINGIDO</text>
+          </svg>
+          <figcaption class="figure-caption">Descripción visual: Gráfico que representa perfiles de jugadores protegidos por un escudo de privacidad con controles parentales y anonimización de datos.</figcaption>
+        </figure>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-index">REGLA 01</span>
+            <h3>Minimización de datos</h3>
+            <p>Recolectar solo lo indispensable; usar tags o alias anónimos en lugar de nombres reales, correos o ubicaciones.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">REGLA 02</span>
+            <h3>Consentimiento parental</h3>
+            <p>Autorización verificable de padres o tutores para jugadores menores de 12 años (Ley 1581 de 2012).</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">REGLA 03</span>
+            <h3>Entornos seguros</h3>
+            <p>Perfiles privados por defecto y restricción de chats con desconocidos para prevenir ingeniería social o ciberacoso.</p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-secondary" data-modal="modal-edades">Ver Reglas por Edad</button>
+        </div>
+
+        <!-- Módulo de Audio Nodo 5 -->
+        <div class="audio-dock" data-audio-dock="5">
+          <div class="audio-header">
+            <span class="audio-title">Narración — Nodo 05</span>
+            <span class="audio-filename">audio/nodo-5.mp3</span>
+          </div>
+          <div class="audio-controls">
+            <audio preload="metadata" src="audio/nodo-5.mp3"></audio>
+            <button type="button" class="btn-play" data-play>Escuchar audio</button>
+            <div class="audio-progress-wrap">
+              <input type="range" class="audio-range" min="0" max="100" value="0" aria-label="Progreso del audio nodo 5" />
+              <span class="audio-time">00:00 / 00:00</span>
+            </div>
+          </div>
+          <div class="audio-status" role="status"></div>
+          <div class="subtitles-box">
+            <span class="subtitles-tag">Subtítulos (ES)</span>
+            <div>Tercer mensaje prioritario: protege a nuestra comunidad desde el diseño. Aplicando nuestra Política de Privacidad y Protección de Datos de Menores, alineada con la Ley 1581 de 2012 y el GDPR, practicamos la minimización estricta de información: usamos identificadores anónimos y evitamos almacenar datos sensibles. Para menores de doce años exigimos consentimiento parental comprobable y mantenemos cerrados los perfiles públicos y chats con desconocidos, garantizando un entorno creativo y libre de riesgos.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NODO 6 ==================== -->
+      <section class="node" data-node="5" aria-labelledby="h-node-6">
+        <span class="node-kicker">Nodo 06 — Hoja de Ruta y Llamado a la Acción</span>
+        <h2 id="h-node-6">Tu Acción Construye Nuestra Seguridad</h2>
+        <p class="lead">La ciberseguridad no es solo tarea de sistemas; es un hábito diario de cada miembro del estudio.</p>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 760 165" role="img" aria-label="Línea de tiempo de tres pasos con íconos de verificación que culmina en una insignia de equipo ciberseguro.">
+            <title>Línea de tiempo de tres pasos con íconos de verificación que culmina en una insignia de equipo ciberseguro.</title>
+            <rect width="760" height="165" fill="#FAF8F3" />
+            <line x1="90" y1="74" x2="650" y2="74" stroke="#141413" stroke-width="2" />
+            <circle cx="110" cy="74" r="22" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <polyline points="101,74 108,81 120,67" fill="none" stroke="#14532D" stroke-width="2.5" />
+            <text x="110" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#141413">01 · HOY (2FA)</text>
+            <circle cx="305" cy="74" r="22" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <polyline points="296,74 303,81 315,67" fill="none" stroke="#14532D" stroke-width="2.5" />
+            <text x="305" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#141413">02 · EN CADA ENTREGA</text>
+            <circle cx="500" cy="74" r="22" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <polyline points="491,74 498,81 510,67" fill="none" stroke="#14532D" stroke-width="2.5" />
+            <text x="500" y="122" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="#141413">03 · ANTE ALERTAS</text>
+            <rect x="612" y="42" width="108" height="64" fill="#E6F0EA" stroke="#14532D" stroke-width="2" />
+            <text x="666" y="71" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#14532D">EQUIPO</text>
+            <text x="666" y="88" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#14532D">CIBERSEGURO</text>
+          </svg>
+          <figcaption class="figure-caption">Descripción visual: Línea de tiempo de tres pasos con íconos de verificación que culmina en una insignia de equipo ciberseguro.</figcaption>
+        </figure>
+
+        <!-- Espacio limpio para agregar imagen en Nodo 06 -->
+        <label class="media-box" data-media-slot="6">
+          <img class="media-preview" src="Pag6.png" alt="Imagen del Nodo 6: Hoja de ruta y compromiso de seguridad" data-img-preview />
+        </label>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-index">HOY (INMEDIATO)</span>
+            <h3>Asegura tus accesos</h3>
+            <p>Activa 2FA en tus cuentas y revisa permisos de acceso.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">EN CADA ENTREGA (CONTINUO)</span>
+            <h3>Audita tus recursos</h3>
+            <p>Valida licencias y escanea mods o assets antes de subirlos al repositorio.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">ANTE CUALQUIER ALERTA (RESPUESTA)</span>
+            <h3>Reporta de inmediato</h3>
+            <p>Reporta enlaces sospechosos, fallos de sesión o incidentes de privacidad de inmediato al equipo de seguridad.</p>
+          </article>
+        </div>
+
+        <div class="action-row">
+          <button type="button" class="btn-primary" id="btnAcceptPledge">Aceptar Compromiso de Seguridad</button>
+        </div>
+
+        <!-- Insignia con espacio clickable directo en SELLO VERIFICADO -->
+        <div class="badge-box" id="pledgeBadge" role="status" aria-live="polite">
+          <label class="badge-seal" id="badgeSealBox">
+            <img src="sello.jpg" alt="Insignia gráfica de Sello Verificado: Colaborador Ciberseguro" class="badge-seal-img" id="badgeSealImg" />
+            <span class="badge-seal-text" id="badgeSealText">SELLO<br />VERIFICADO</span>
+          </label>
+          <div>
+            <h3>Insignia otorgada: Colaborador Ciberseguro</h3>
+            <p>Compromiso registrado el <span id="pledgeDate"></span>. Gracias por aplicar las políticas de acceso, licenciamiento y protección de menores.</p>
+            <a href="#reporte-incidentes" class="badge-link" id="openIncidentModal">Canal interno de reporte de incidentes (CSIRT / Seguridad Multimedia)</a>
+          </div>
+        </div>
+
+        <!-- Módulo de Audio Nodo 6 -->
+        <div class="audio-dock" data-audio-dock="6">
+          <div class="audio-header">
+            <span class="audio-title">Narración — Nodo 06</span>
+            <span class="audio-filename">audio/nodo-6.mp3</span>
+          </div>
+          <div class="audio-controls">
+            <audio preload="metadata" src="audio/nodo-6.mp3"></audio>
+            <button type="button" class="btn-play" data-play>Escuchar audio</button>
+            <div class="audio-progress-wrap">
+              <input type="range" class="audio-range" min="0" max="100" value="0" aria-label="Progreso del audio nodo 6" />
+              <span class="audio-time">00:00 / 00:00</span>
+            </div>
+          </div>
+          <div class="audio-status" role="status"></div>
+          <div class="subtitles-box">
+            <span class="subtitles-tag">Subtítulos (ES)</span>
+            <div>Proteger nuestra plataforma multimedia significa cuidar tanto la tecnología como las personas que crean y juegan en ella. Activa hoy tu doble autenticación, audita cada recurso antes de integrarlo y reporta cualquier anomalía. A continuación, nuestro equipo de consultoría presenta el resumen ejecutivo de este Toolkit.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== NODO 7 ==================== -->
+      <section class="node" data-node="6" aria-labelledby="h-node-7" lang="en">
+        <span class="node-kicker">Node 07 — Executive Pitch (English · 1:15 min)</span>
+        <h2 id="h-node-7">Consulting Team Executive Pitch — Security Awareness Toolkit</h2>
+
+        <figure class="figure-frame">
+          <svg viewBox="0 0 760 165" role="img" aria-label="Consulting team dossier emblem linking technical WebGL and Minecraft security audits with legal compliance and safe creative communities.">
+            <title>Consulting team dossier emblem linking technical WebGL and Minecraft security audits with legal compliance and safe creative communities.</title>
+            <rect width="760" height="165" fill="#FAF8F3" />
+            <rect x="44" y="34" width="205" height="96" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <text x="146" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#141413">SECURITY AUDITS</text>
+            <text x="146" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#43423E">Nmap · ZAP · OpenVAS</text>
+            <line x1="249" y1="82" x2="298" y2="82" stroke="#141413" stroke-width="2" />
+            <rect x="298" y="34" width="164" height="96" fill="#E6F0EA" stroke="#14532D" stroke-width="2" />
+            <text x="380" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#14532D">TOOLKIT</text>
+            <text x="380" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#141413">Daily Team Habits</text>
+            <line x1="462" y1="82" x2="511" y2="82" stroke="#141413" stroke-width="2" />
+            <rect x="511" y="34" width="205" height="96" fill="#FFFFFF" stroke="#141413" stroke-width="2" />
+            <text x="613" y="74" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600" fill="#141413">CORE IMPACT</text>
+            <text x="613" y="96" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="11" fill="#14532D">Law 1581 · GDPR · EULA</text>
+          </svg>
+          <figcaption class="figure-caption">Visual description: Consulting team dossier emblem linking technical WebGL and Minecraft security audits with legal compliance and safe creative communities.</figcaption>
+        </figure>
+
+        <!-- Espacio limpio para agregar imagen en Nodo 07 -->
+        <label class="media-box" data-media-slot="7">
+          <img class="media-preview" src="Pag7.png" alt="Imagen del Nodo 7: Equipo de consultoría y Executive Pitch" data-img-preview />
+        </label>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-index">CONSULTING TEAM</span>
+            <h3>Multimedia Engineering Security Consulting</h3>
+            <p>Astrid Sandoval, Juan Diego Traslaviña, Natalia Guzmán &amp; Dara Alvarado.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">TOOLKIT PURPOSE</span>
+            <h3>Audits into Daily Habits</h3>
+            <p>Translating technical WebGL &amp; Minecraft security audits into daily human and developer habits.</p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-index">CORE IMPACT</span>
+            <h3>Protection &amp; Compliance</h3>
+            <p>Zero unauthorized access, 100% licensed &amp; malware-free assets, and full minor data protection (Law 1581 / GDPR).</p>
+          </article>
+        </div>
+
+        <!-- Módulo de Audio Nodo 7 (Pitch en Inglés) -->
+        <div class="audio-dock" data-audio-dock="7" lang="es">
+          <div class="audio-header">
+            <span class="audio-title">Executive Pitch Audio (EN) — Nodo 07</span>
+            <span class="audio-filename">audio/nodo-7.mp3</span>
+          </div>
+          <div class="audio-controls">
+            <audio preload="metadata" src="audio/nodo-7.mp3"></audio>
+            <button type="button" class="btn-play" data-play>Escuchar audio</button>
+            <div class="audio-progress-wrap">
+              <input type="range" class="audio-range" min="0" max="100" value="0" aria-label="Progreso del audio pitch en inglés" />
+              <span class="audio-time">00:00 / 00:00</span>
+            </div>
+          </div>
+          <div class="audio-status" role="status"></div>
+          <div class="subtitles-box">
+            <span class="subtitles-tag">Subtítulos sincronizados (ES)</span>
+            <div>Hola a todos. Somos el Equipo de Consultoría en Seguridad Multimedia: Astrid Sandoval, Juan Diego Traslaviña, Natalia Guzmán y Dara Alvarado. Hoy presentamos nuestro Security Awareness Toolkit, diseñado específicamente para nuestro entorno multimedia interactivo basado en Minecraft y WebGL. A partir de nuestras evaluaciones técnicas de vulnerabilidades y matriz de riesgos, creamos esta guía interactiva para cerrar la brecha entre los controles técnicos de ciberseguridad y los hábitos diarios del equipo. Su propósito central es capacitar tanto a desarrolladores técnicos como al personal creativo para neutralizar amenazas críticas, como la manipulación de WebSockets en tiempo real, los mods de terceros no verificados, el robo de assets 3D y la exposición de datos de menores. Al aplicar de forma constante las tres políticas de seguridad destacadas en este Toolkit —control de acceso estricto con autenticación en dos pasos, verificación obligatoria de licencias y mods, y privacidad desde el diseño para jugadores menores de edad—, nuestra empresa protege su propiedad intelectual, asegura el cumplimiento legal con estándares internacionales y leyes colombianas de protección de datos, y garantiza una experiencia creativa segura e ininterrumpida para toda nuestra comunidad. Gracias por hacer que la seguridad sea parte de cada creación.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navegación inferior -->
+      <div class="pager">
+        <button type="button" class="btn-secondary" id="btnPrev" disabled>← Anterior</button>
+        <button type="button" class="btn-primary" id="btnNext">Siguiente →</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- ==================== MODALES INTERACTIVOS ==================== -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modalTitle">Detalle</h3>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Cerrar ventana">Cerrar [ESC]</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const nodes = Array.from(document.querySelectorAll('.node'));
+      const navButtons = Array.from(document.querySelectorAll('.nav-btn'));
+      const stepCounter = document.getElementById('stepCounter');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnStartTour = document.getElementById('btnStartTour');
+      const toggleSubsBtn = document.getElementById('toggleSubs');
+      const subtitleBoxes = Array.from(document.querySelectorAll('.subtitles-box'));
+
+      let currentIndex = 0;
+
+      function pauseAllAudios(exceptAudio = null) {
+        document.querySelectorAll('.audio-dock').forEach((dock) => {
+          const audio = dock.querySelector('audio');
+          const playBtn = dock.querySelector('[data-play]');
+          if (audio && audio !== exceptAudio && !audio.paused) {
+            audio.pause();
+            if (playBtn) playBtn.textContent = 'Escuchar audio';
+          }
+        });
+      }
+
+      function showNode(index) {
+        if (index < 0 || index >= nodes.length) return;
+        pauseAllAudios();
+        currentIndex = index;
+
+        nodes.forEach((node, i) => {
+          node.classList.toggle('is-active', i === index);
+        });
+
+        navButtons.forEach((btn, i) => {
+          if (i === index) {
+            btn.setAttribute('aria-current', 'step');
+          } else {
+            btn.removeAttribute('aria-current');
+          }
+        });
+
+        const formatted = String(index + 1).padStart(2, '0');
+        stepCounter.textContent = `NODO ${formatted} / 0${nodes.length}`;
+        btnPrev.disabled = index === 0;
+        btnNext.disabled = index === nodes.length - 1;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      navButtons.forEach((btn) => {
+        btn.addEventListener('click', () => showNode(Number(btn.dataset.target)));
+      });
+
+      btnPrev.addEventListener('click', () => showNode(currentIndex - 1));
+      btnNext.addEventListener('click', () => showNode(currentIndex + 1));
+      if (btnStartTour) {
+        btnStartTour.addEventListener('click', () => showNode(1));
+      }
+
+      // Atajos de teclado
+      document.addEventListener('keydown', (e) => {
+        if (modalBackdrop.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeModal();
+          return;
+        }
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight') showNode(currentIndex + 1);
+        if (e.key === 'ArrowLeft') showNode(currentIndex - 1);
+      });
+
+      // Subtítulos ON/OFF
+      toggleSubsBtn.addEventListener('click', () => {
+        const isActive = toggleSubsBtn.getAttribute('aria-pressed') === 'true';
+        const nextState = !isActive;
+        toggleSubsBtn.setAttribute('aria-pressed', String(nextState));
+        toggleSubsBtn.textContent = nextState ? 'Subtítulos: ON' : 'Subtítulos: OFF';
+        subtitleBoxes.forEach((box) => box.classList.toggle('is-hidden', !nextState));
+      });
+
+      // Tarjetas desplegables del Nodo 2
+      document.querySelectorAll('.risk-trigger').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const expanded = trigger.getAttribute('aria-expanded') === 'true';
+          const panelId = trigger.getAttribute('aria-controls');
+          const panel = document.getElementById(panelId);
+          const icon = trigger.querySelector('.risk-icon');
+
+          trigger.setAttribute('aria-expanded', String(!expanded));
+          panel.classList.toggle('is-open', !expanded);
+          icon.textContent = expanded ? '+' : '−';
+        });
+      });
+
+      // Compromiso de seguridad del Nodo 6
+      const btnAcceptPledge = document.getElementById('btnAcceptPledge');
+      const pledgeBadge = document.getElementById('pledgeBadge');
+      const pledgeDate = document.getElementById('pledgeDate');
+
+      if (btnAcceptPledge) {
+        btnAcceptPledge.addEventListener('click', () => {
+          const today = new Date().toLocaleDateString('es-CO', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric'
+          });
+          pledgeDate.textContent = today;
+          pledgeBadge.classList.add('is-visible');
+          btnAcceptPledge.textContent = 'Compromiso Aceptado';
+          btnAcceptPledge.disabled = true;
+        });
+      }
+
+      // Modales
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalBody = document.getElementById('modalBody');
+      const modalClose = document.getElementById('modalClose');
+
+      const modalContent = {
+        'modal-ficha': {
+          title: 'Ficha Técnica de Auditoría y Marco Normativo',
+          html: `
+            <p>Este Security Awareness Toolkit traduce los hallazgos técnicos y legales de nuestra auditoría del entorno interactivo Minecraft &amp; WebGL en lineamientos claros para el equipo.</p>
+            <ul class="modal-list">
+              <li><strong>Estándares internacionales:</strong> ISO/IEC 27001 y marco NIST.</li>
+              <li><strong>Normativa colombiana:</strong> Ley 1581 de 2012 (Protección de Datos Personales) y Ley 1273 de 2009 (Delitos Informáticos).</li>
+              <li><strong>Licenciamiento:</strong> EULA oficial de Mojang / Microsoft, licencias de código abierto y derechos de autor multimedia.</li>
+            </ul>
+          `
+        },
+        'modal-checklist': {
+          title: 'Checklist Técnico para Desarrolladores',
+          html: `
+            <ul class="modal-list">
+              <li><strong>Puertos y superficie de ataque:</strong> Verificar el puerto <code>25565</code> y los endpoints expuestos mediante escaneos controlados con Nmap.</li>
+              <li><strong>WebSockets en tiempo real:</strong> Validar tokens de sesión y cada mensaje entrante en el backend bajo cifrado <code>WSS</code>.</li>
+              <li><strong>Cabeceras CORS:</strong> Bloquear orígenes externos no autorizados para impedir la extracción de mallas <code>.gltf</code> y texturas.</li>
+            </ul>
+          `
+        },
+        'modal-licencias': {
+          title: 'Semáforo Comparativo de Licencias',
+          html: `
+            <div class="traffic-grid">
+              <div class="traffic-item red">
+                <strong>Propietaria / EULA de Mojang</strong>
+                Uso estricto según reglas oficiales de Mojang/Microsoft. Prohibida la distribución pirata o el lucro no autorizado con elementos del juego.
+              </div>
+              <div class="traffic-item amber">
+                <strong>MIT / Apache 2.0</strong>
+                Permite usar y modificar código en herramientas externas, siempre conservando los avisos legales y condiciones de atribución/patentes.
+              </div>
+              <div class="traffic-item green">
+                <strong>Creative Commons (CC)</strong>
+                Regula música, gráficos, texturas y modelos 3D externos. Revisar siempre si exige atribución (BY) o prohíbe uso comercial (NC).
+              </div>
+            </div>
+          `
+        },
+        'modal-edades': {
+          title: 'Reglas de Privacidad Segmentadas por Edad',
+          html: `
+            <div class="traffic-grid">
+              <div class="traffic-item red">
+                <strong>Menores de 7 a 12 años (PEGI 7 / ESRB E10+)</strong>
+                Supervisión y consentimiento parental obligatorio (Ley 1581 de 2012), minimización estricta de datos y chat con desconocidos restringido.
+              </div>
+              <div class="traffic-item amber">
+                <strong>13 a 17 años</strong>
+                Perfiles configurados en privado por defecto, sin exposición de datos sensibles y orientación activa frente a ingeniería social.
+              </div>
+              <div class="traffic-item green">
+                <strong>18 años en adelante</strong>
+                Transparencia completa sobre el tratamiento de datos personales, contraseñas robustas y control total sobre la información de la cuenta.
+              </div>
+            </div>
+          `
+        },
+        'modal-incidente': {
+          title: 'Canal Interno de Reporte de Incidentes',
+          html: `
+            <p>Si detectas un enlace sospechoso, un mod alterado, una caída de sesión anómala o una posible exposición de datos de menores:</p>
+            <ul class="modal-list">
+              <li><strong>Correo interno de seguridad:</strong> seguridad@estudiomultimedia.local</li>
+              <li><strong>Tiempo objetivo de respuesta:</strong> Menor a 2 horas para incidentes críticos.</li>
+              <li><strong>Evidencia recomendada:</strong> Captura de pantalla, URL o nombre del repositorio afectado y hora exacta del evento.</li>
+            </ul>
+          `
+        }
+      };
+
+      function openModal(key) {
+        const data = modalContent[key];
+        if (!data) return;
+        modalTitle.textContent = data.title;
+        modalBody.innerHTML = data.html;
+        modalBackdrop.classList.add('is-open');
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove('is-open');
+      }
+
+      document.querySelectorAll('[data-modal]').forEach((btn) => {
+        btn.addEventListener('click', () => openModal(btn.dataset.modal));
+      });
+
+      const openIncidentModal = document.getElementById('openIncidentModal');
+      if (openIncidentModal) {
+        openIncidentModal.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal('modal-incidente');
+        });
+      }
+
+      modalClose.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      // Utilidad para verificar si una imagen local existe
+      function inspectImage(img, onReady, onMissing) {
+        if (img.complete) {
+          if (img.naturalWidth > 0) onReady();
+          else onMissing();
+        } else {
+          img.addEventListener('load', onReady, { once: true });
+          img.addEventListener('error', onMissing, { once: true });
+        }
+      }
+
+      // Espacios limpios para imágenes en Nodo 06 y Nodo 07
+      document.querySelectorAll('[data-media-slot]').forEach((box) => {
+        const input = box.querySelector('[data-img-input]');
+        const emptyBox = box.querySelector('[data-img-empty]');
+        const preview = box.querySelector('[data-img-preview]');
+        let imgUrl = null;
+
+        function setLoadedState() {
+          preview.classList.add('is-loaded');
+          emptyBox.classList.add('is-hidden');
+          box.classList.add('has-image');
+        }
+
+        function setEmptyState() {
+          preview.classList.remove('is-loaded');
+          emptyBox.classList.remove('is-hidden');
+          box.classList.remove('has-image');
+        }
+
+        inspectImage(preview, setLoadedState, setEmptyState);
+
+        input.addEventListener('change', () => {
+          const file = input.files && input.files[0];
+          if (!file) return;
+          if (imgUrl) URL.revokeObjectURL(imgUrl);
+          imgUrl = URL.createObjectURL(file);
+          preview.src = imgUrl;
+          setLoadedState();
+        });
+      });
+
+      // Espacio clickable directo en SELLO VERIFICADO (Nodo 06)
+      const badgeSealBox = document.getElementById('badgeSealBox');
+      const badgeSealImg = document.getElementById('badgeSealImg');
+      const badgeSealText = document.getElementById('badgeSealText');
+      const badgeSealInput = document.getElementById('badgeSealInput');
+      let sealObjectUrl = null;
+
+      function showSealImage() {
+        badgeSealImg.classList.add('is-loaded');
+        badgeSealText.classList.add('is-hidden');
+        badgeSealBox.classList.add('has-image');
+      }
+
+      function showSealFallback() {
+        badgeSealImg.classList.remove('is-loaded');
+        badgeSealText.classList.remove('is-hidden');
+        badgeSealBox.classList.remove('has-image');
+      }
+
+      if (badgeSealImg && badgeSealInput) {
+        inspectImage(badgeSealImg, showSealImage, showSealFallback);
+
+        badgeSealInput.addEventListener('change', () => {
+          const file = badgeSealInput.files && badgeSealInput.files[0];
+          if (!file) return;
+          if (sealObjectUrl) URL.revokeObjectURL(sealObjectUrl);
+          sealObjectUrl = URL.createObjectURL(file);
+          badgeSealImg.src = sealObjectUrl;
+          showSealImage();
+        });
+      }
+
+      // Lógica de audio por nodo
+      function formatTime(sec) {
+        if (!isFinite(sec)) return '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      document.querySelectorAll('.audio-dock').forEach((dock) => {
+        const nodeId = dock.dataset.audioDock;
+        const audio = dock.querySelector('audio');
+        const playBtn = dock.querySelector('[data-play]');
+        const range = dock.querySelector('.audio-range');
+        const timeEl = dock.querySelector('.audio-time');
+        const statusEl = dock.querySelector('.audio-status');
+
+        function showStatus(msg) {
+          statusEl.textContent = msg;
+          statusEl.classList.toggle('is-visible', Boolean(msg));
+        }
+
+        playBtn.addEventListener('click', () => {
+          if (audio.paused) {
+            pauseAllAudios(audio);
+            audio.play()
+              .then(() => {
+                playBtn.textContent = 'Pausar audio';
+                showStatus('');
+              })
+              .catch(() => {
+                showStatus(`No se encontró "audio/nodo-${nodeId}.mp3". Guarda el archivo en la carpeta audio/.`);
+              });
+          } else {
+            audio.pause();
+            playBtn.textContent = 'Escuchar audio';
+          }
+        });
+
+        audio.addEventListener('loadedmetadata', () => {
+          timeEl.textContent = `00:00 / ${formatTime(audio.duration)}`;
+        });
+
+        audio.addEventListener('timeupdate', () => {
+          if (audio.duration) {
+            range.value = (audio.currentTime / audio.duration) * 100;
+            timeEl.textContent = `${formatTime(audio.currentTime)} / ${formatTime(audio.duration)}`;
+          }
+        });
+
+        audio.addEventListener('ended', () => {
+          playBtn.textContent = 'Escuchar audio';
+          range.value = 0;
+        });
+
+        range.addEventListener('input', () => {
+          if (audio.duration) {
+            audio.currentTime = (range.value / 100) * audio.duration;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
