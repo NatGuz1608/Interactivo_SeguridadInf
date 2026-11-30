@@ -45,7 +45,6 @@
     button:focus-visible,
     a:focus-visible,
     input:focus-visible,
-    label:focus-within,
     [tabindex]:focus-visible {
       outline: 3px solid var(--accent-rust);
       outline-offset: 2px;
@@ -312,58 +311,27 @@
       color: var(--ink-secondary);
     }
 
-    /* Espacio limpio para agregar imagen (solo Nodo 06 y Nodo 07) */
+    /* Contenedor de imagen en Nodo 06 y Nodo 07 */
     .media-box {
       display: block;
       background: var(--bg-card);
-      border: 1.5px dashed var(--border);
-      padding: 20px;
-      margin: 0 0 24px 0;
-      cursor: pointer;
-      text-align: center;
-      transition: background 0.15s ease;
-    }
-
-    .media-box:hover {
-      background: var(--bg-muted);
-    }
-
-    .media-box.has-image {
-      border-style: solid;
+      border: 1.5px solid var(--border);
       padding: 16px;
+      margin: 0 0 24px 0;
+      text-align: center;
     }
 
-    .upload-input {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-    }
-
-    .media-placeholder {
-      display: block;
-      padding: 18px 12px;
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      color: var(--ink-secondary);
-    }
-
-    .media-placeholder.is-hidden {
+    .media-box.is-missing {
       display: none;
     }
 
     .media-preview {
-      display: none;
+      display: block;
       max-width: 100%;
       max-height: 360px;
       width: auto;
       height: auto;
       margin: 0 auto;
-    }
-
-    .media-preview.is-loaded {
-      display: block;
     }
 
     /* Grillas de reglas y puntos clave */
@@ -529,7 +497,7 @@
       box-shadow: 4px 4px 0 var(--ink);
     }
 
-    /* Insignia de compromiso (Nodo 6) con espacio clickable en SELLO VERIFICADO */
+    /* Insignia de compromiso (Nodo 6) */
     .badge-box {
       display: none;
       margin-bottom: 24px;
@@ -553,38 +521,36 @@
       display: grid;
       place-items: center;
       overflow: hidden;
-      cursor: pointer;
       font-family: var(--font-mono);
       font-weight: 600;
       font-size: 0.74rem;
       color: var(--accent-green);
       text-align: center;
       line-height: 1.15;
-      padding: 4px;
-      transition: background 0.15s ease;
-    }
-
-    .badge-seal:hover {
-      background: var(--bg-muted);
-    }
-
-    .badge-seal.has-image {
       padding: 0;
     }
 
+    .badge-seal.is-fallback {
+      padding: 4px;
+    }
+
     .badge-seal-img {
-      display: none;
+      display: block;
       width: 100%;
       height: 100%;
       object-fit: cover;
     }
 
-    .badge-seal-img.is-loaded {
-      display: block;
+    .badge-seal-img.is-hidden {
+      display: none;
     }
 
-    .badge-seal-text.is-hidden {
+    .badge-seal-text {
       display: none;
+    }
+
+    .badge-seal-text.is-visible {
+      display: block;
     }
 
     .badge-box h3 {
@@ -1310,10 +1276,10 @@
           <figcaption class="figure-caption">Descripción visual: Línea de tiempo de tres pasos con íconos de verificación que culmina en una insignia de equipo ciberseguro.</figcaption>
         </figure>
 
-        <!-- Espacio limpio para agregar imagen en Nodo 06 -->
-        <label class="media-box" data-media-slot="6">
-          <img class="media-preview" src="Pag6.png" alt="Imagen del Nodo 6: Hoja de ruta y compromiso de seguridad" data-img-preview />
-        </label>
+        <!-- Imagen Nodo 06 -->
+        <div class="media-box" data-media-slot="6">
+          <img class="media-preview" src="./Pag6.png" alt="Imagen del Nodo 6: Hoja de ruta y compromiso de seguridad" data-img-preview />
+        </div>
 
         <div class="rules-grid">
           <article class="rule-card">
@@ -1337,12 +1303,12 @@
           <button type="button" class="btn-primary" id="btnAcceptPledge">Aceptar Compromiso de Seguridad</button>
         </div>
 
-        <!-- Insignia con espacio clickable directo en SELLO VERIFICADO -->
+        <!-- Insignia con sello gráfico -->
         <div class="badge-box" id="pledgeBadge" role="status" aria-live="polite">
-          <label class="badge-seal" id="badgeSealBox">
-            <img src="sello.jpg" alt="Insignia gráfica de Sello Verificado: Colaborador Ciberseguro" class="badge-seal-img" id="badgeSealImg" />
+          <div class="badge-seal" id="badgeSealBox">
+            <img src="./sello.jpg" alt="Insignia gráfica de Sello Verificado: Colaborador Ciberseguro" class="badge-seal-img" id="badgeSealImg" />
             <span class="badge-seal-text" id="badgeSealText">SELLO<br />VERIFICADO</span>
-          </label>
+          </div>
           <div>
             <h3>Insignia otorgada: Colaborador Ciberseguro</h3>
             <p>Compromiso registrado el <span id="pledgeDate"></span>. Gracias por aplicar las políticas de acceso, licenciamiento y protección de menores.</p>
@@ -1396,10 +1362,10 @@
           <figcaption class="figure-caption">Visual description: Consulting team dossier emblem linking technical WebGL and Minecraft security audits with legal compliance and safe creative communities.</figcaption>
         </figure>
 
-        <!-- Espacio limpio para agregar imagen en Nodo 07 -->
-        <label class="media-box" data-media-slot="7">
-          <img class="media-preview" src="Pag7.png" alt="Imagen del Nodo 7: Equipo de consultoría y Executive Pitch" data-img-preview />
-        </label>
+        <!-- Imagen Nodo 07 -->
+        <div class="media-box" data-media-slot="7">
+          <img class="media-preview" src="./Pag7.png" alt="Imagen del Nodo 7: Equipo de consultoría y Executive Pitch" data-img-preview />
+        </div>
 
         <div class="rules-grid">
           <article class="rule-card">
@@ -1680,78 +1646,25 @@
         if (e.target === modalBackdrop) closeModal();
       });
 
-      // Utilidad para verificar si una imagen local existe
-      function inspectImage(img, onReady, onMissing) {
-        if (img.complete) {
-          if (img.naturalWidth > 0) onReady();
-          else onMissing();
-        } else {
-          img.addEventListener('load', onReady, { once: true });
-          img.addEventListener('error', onMissing, { once: true });
-        }
-      }
-
-      // Espacios limpios para imágenes en Nodo 06 y Nodo 07
+      // Respaldo seguro en caso de que una imagen no se encuentre
       document.querySelectorAll('[data-media-slot]').forEach((box) => {
-        const input = box.querySelector('[data-img-input]');
-        const emptyBox = box.querySelector('[data-img-empty]');
         const preview = box.querySelector('[data-img-preview]');
-        let imgUrl = null;
-
-        function setLoadedState() {
-          preview.classList.add('is-loaded');
-          emptyBox.classList.add('is-hidden');
-          box.classList.add('has-image');
-        }
-
-        function setEmptyState() {
-          preview.classList.remove('is-loaded');
-          emptyBox.classList.remove('is-hidden');
-          box.classList.remove('has-image');
-        }
-
-        inspectImage(preview, setLoadedState, setEmptyState);
-
-        input.addEventListener('change', () => {
-          const file = input.files && input.files[0];
-          if (!file) return;
-          if (imgUrl) URL.revokeObjectURL(imgUrl);
-          imgUrl = URL.createObjectURL(file);
-          preview.src = imgUrl;
-          setLoadedState();
-        });
+        if (!preview) return;
+        preview.addEventListener('error', () => {
+          box.classList.add('is-missing');
+        }, { once: true });
       });
 
-      // Espacio clickable directo en SELLO VERIFICADO (Nodo 06)
       const badgeSealBox = document.getElementById('badgeSealBox');
       const badgeSealImg = document.getElementById('badgeSealImg');
       const badgeSealText = document.getElementById('badgeSealText');
-      const badgeSealInput = document.getElementById('badgeSealInput');
-      let sealObjectUrl = null;
 
-      function showSealImage() {
-        badgeSealImg.classList.add('is-loaded');
-        badgeSealText.classList.add('is-hidden');
-        badgeSealBox.classList.add('has-image');
-      }
-
-      function showSealFallback() {
-        badgeSealImg.classList.remove('is-loaded');
-        badgeSealText.classList.remove('is-hidden');
-        badgeSealBox.classList.remove('has-image');
-      }
-
-      if (badgeSealImg && badgeSealInput) {
-        inspectImage(badgeSealImg, showSealImage, showSealFallback);
-
-        badgeSealInput.addEventListener('change', () => {
-          const file = badgeSealInput.files && badgeSealInput.files[0];
-          if (!file) return;
-          if (sealObjectUrl) URL.revokeObjectURL(sealObjectUrl);
-          sealObjectUrl = URL.createObjectURL(file);
-          badgeSealImg.src = sealObjectUrl;
-          showSealImage();
-        });
+      if (badgeSealImg && badgeSealBox && badgeSealText) {
+        badgeSealImg.addEventListener('error', () => {
+          badgeSealImg.classList.add('is-hidden');
+          badgeSealText.classList.add('is-visible');
+          badgeSealBox.classList.add('is-fallback');
+        }, { once: true });
       }
 
       // Lógica de audio por nodo
